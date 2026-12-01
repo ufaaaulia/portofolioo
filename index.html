@@ -3,196 +3,233 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PORTOFOLIO</title>
+    <title>Portofolio | Naufal Aulia Mayapada</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Arial, sans-serif;
+            font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+        }
+
+        :root {
+            --biru-gelap: #0F2A47;
+            --biru-dongker: #163A66;
+            --biru-tua: #235290;
+            --biru-terang: #3474C4;
+            --perak-terang: #F8F9FA;
+            --perak-lembut: #E2E6EA;
+            --perak-gelap: #94A0AC;
+            --putih: #FFFFFF;
         }
 
         body {
-            background: linear-gradient(180deg, #ffffff 0%, #f0f4f8 100%);
+            background: linear-gradient(180deg, #FFFFFF 0%, #F0F4F8 100%);
             min-height: 100vh;
-            color: #1e293b;
-            line-height: 1.8;
-        }
-
-        /* Navbar */
-        nav {
-            background: rgba(15, 43, 72, 0.95);
-            backdrop-filter: blur(10px);
-            padding: 1.2rem 3rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            border-bottom: 1px solid #4a6fa5;
-        }
-
-        .logo {
-            color: #e0e0e0;
-            font-size: 1.5rem;
-            font-weight: 700;
-            letter-spacing: 1px;
-        }
-
-        .logo span {
-            color: #c8c9cb;
-        }
-
-        .nav-links a {
-            color: #c8c9cb;
-            text-decoration: none;
-            margin-left: 2rem;
-            font-size: 0.98rem;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: #64b5f6;
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover {
-            color: #ffffff;
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        /* Hero Section */
-        .hero {
-            text-align: center;
-            padding: 5rem 2rem 6rem;
-        }
-
-        .profile-container {
-            margin-bottom: 2rem;
-        }
-
-        .profile-img {
-            width: 170px;
-            height: 170px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid #64b5f6;
-            box-shadow: 0 8px 30px rgba(15, 43, 72, 0.2);
-            transition: all 0.4s ease;
-        }
-
-        .profile-img:hover {
-            transform: scale(1.05);
-            box-shadow: 0 12px 40px rgba(15, 43, 72, 0.3);
-        }
-
-        .hero h1 {
-            font-size: 2.4rem;
-            color: #0f2b48;
-            margin-bottom: 0.8rem;
-            font-weight: 700;
-            letter-spacing: 1px;
-        }
-
-        .hero p {
-            font-size: 1.05rem;
-            color: #5c728a;
-            max-width: 550px;
-            margin: 0 auto;
-        }
-
-        /* Projects Section */
-        .projects {
-            padding: 2rem 2rem 8rem;
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 1.7rem;
-            color: #0f2b48;
-            margin-bottom: 3rem;
-            letter-spacing: 3px;
-            font-weight: 600;
-        }
-
-        .section-title::after {
-            content: '';
-            display: block;
-            width: 60px;
-            height: 3px;
-            background: linear-gradient(90deg, #0f2b48, #4a6fa5, #64b5f6);
-            margin: 0.7rem auto 0;
-            border-radius: 2px;
-        }
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .project-card {
-            background: #ffffff;
-            padding: 2.2rem 1.8rem;
-            border-radius: 12px;
-            text-align: center;
-            box-shadow: 0 4px 20px rgba(15, 43, 72, 0.08);
-            transition: all 0.4s ease;
-            border: 1px solid #d0d9e3;
-        }
-
-        .project-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 10px 35px rgba(15, 43, 72, 0.15);
-            border-color: #64b5f6;
-        }
-
-        .project-card img {
-            width: 100px;
-            height: 100px;
-            margin-bottom: 1.3rem;
-        }
-
-        .project-card h3 {
-            font-size: 1.15rem;
-            color: #0f2b48;
-            margin-bottom: 0.6rem;
-            font-weight: 600;
-        }
-
-        .project-card p {
-            color: #5c728a;
-            font-size: 0.95rem;
+            color: var(--biru-dongker);
             line-height: 1.7;
         }
 
-        /* Footer */
-        footer {
-            background: linear-gradient(135deg, #0f2b48 0%, #1a3a5c 50%, #0f2b48 100%);
-            color: #e0e0e0;
-            text-align: center;
-            padding: 3rem 2rem;
+        /* ===== NAVBAR ===== */
+        nav {
+            background: linear-gradient(90deg, var(--biru-dongker) 0%, var(--biru-tua) 50%, var(--biru-dongker) 100%);
+            backdrop-filter: blur(12px);
+            padding: 1rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(226, 230, 234, 0.35);
         }
 
-        footer h2 {
+        .logo {
+            background: linear-gradient(90deg, var(--perak-terang), var(--putih));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
             font-size: 1.4rem;
-            margin-bottom: 1rem;
-            font-weight: 600;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .nav-links a {
+            color: var(--perak-lembut);
+            text-decoration: none;
+            margin-left: 2.5rem;
+            font-size: 0.95rem;
+            font-weight: 500;
             letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--putih);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            margin-top: 80px;
+            padding: 5rem 2rem;
+            background: linear-gradient(180deg, var(--biru-dongker) 0%, var(--biru-tua) 60%, var(--biru-terang) 100%);
+            text-align: center;
+            color: var(--putih);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.08), transparent 55%),
+                        radial-gradient(circle at 70% 80%, rgba(52, 116, 196, 0.12), transparent 55%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid transparent;
+            background: linear-gradient(var(--biru-dongker), var(--biru-dongker)) padding-box,
+                        linear-gradient(135deg, var(--perak-terang), var(--perak-lembut), #C8D2DC) border-box;
+            box-shadow: 0 0 40px rgba(226, 230, 234, 0.2);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, var(--perak-terang), var(--putih), var(--perak-lembut));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .subtitle {
+            font-size: 1.1rem;
+            color: var(--perak-lembut);
+            letter-spacing: 1px;
+        }
+
+        /* ===== SECTION HEADER ===== */
+        .section-header {
+            text-align: center;
+            padding: 3rem 0 2rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            background: linear-gradient(90deg, var(--biru-dongker), var(--biru-terang));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 4px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--biru-terang), var(--perak-gelap));
+            border-radius: 2px;
+        }
+
+        /* ===== ABOUT / PROJECTS ===== */
+        .about {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem 5rem;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: linear-gradient(145deg, var(--putih) 0%, #F8FAFC 100%);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(22, 58, 102, 0.06);
+            transition: all 0.4s ease;
+            border: 1px solid transparent;
+            background-image: linear-gradient(var(--putih), #F8FAFC), 
+                              linear-gradient(135deg, #D4DCE4, var(--perak-lembut), #D4DCE4);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(22, 58, 102, 0.1);
+        }
+
+        .card img {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+            margin-bottom: 1.2rem;
+            opacity: 0.92;
+        }
+
+        .card h3 {
+            font-size: 1.05rem;
+            background: linear-gradient(90deg, var(--biru-dongker), var(--biru-terang));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: var(--perak-gelap);
+            line-height: 1.6;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: linear-gradient(180deg, var(--biru-dongker) 0%, var(--biru-tua) 100%);
+            color: var(--perak-terang);
+            padding: 3.5rem 2rem;
+            text-align: center;
+        }
+
+        footer h3 {
+            font-size: 1.3rem;
+            background: linear-gradient(90deg, var(--perak-terang), var(--perak-lembut));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
         }
 
         .social-links {
@@ -200,34 +237,38 @@
         }
 
         .social-links a {
-            color: #b0c4de;
+            color: var(--perak-lembut);
             text-decoration: none;
-            margin: 0 0.9rem;
-            font-size: 1rem;
+            margin: 0 1rem;
+            font-size: 0.95rem;
             transition: all 0.3s ease;
         }
 
         .social-links a:hover {
-            color: #ffffff;
+            color: var(--putih);
         }
 
         footer p {
-            color: #8fa4bc;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
+            color: #B0BCC8;
+            letter-spacing: 1px;
         }
 
-        /* Responsive */
+        /* ===== RESPONSIVE ===== */
         @media (max-width: 768px) {
             nav {
+                padding: 1rem 1.5rem;
                 flex-direction: column;
-                gap: 1rem;
-                padding: 1rem;
+                gap: 0.8rem;
             }
             .nav-links a {
-                margin: 0 0.7rem;
+                margin: 0 0.8rem;
             }
             .hero h1 {
                 font-size: 1.8rem;
+            }
+            .cards-container {
+                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -235,71 +276,70 @@
 <body>
     <!-- Navbar -->
     <nav>
-        <div class="logo">PORTOFOLIO UFAAA</div>
+        <div class="logo">UFAAA</div>
         <div class="nav-links">
-            <a href="#">Home</a>
-            <a href="#">Portofolio</a>
-            <a href="#">Kontak</a>
+            <a href="#beranda">Beranda</a>
+            <a href="#tentang">Tentang Saya</a>
+            <a href="#kontak">Kontak</a>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section class="hero">
-        <div class="profile-container">
-            <img src="ufa.jpeg" alt="Foto Profil Siswa" class="profile-img">
+    <section class="hero" id="beranda">
+        <div class="hero-content">
+            <img src="ufa.jpeg" alt="Foto Profil" class="profile-img">
+            <h1>NAUFA AULIA MAYAPADA</h1>
+            <p class="subtitle">Siswa Kelas XI RPL — SMK Darussalam Makassar</p>
         </div>
-
-        <h1>NAUFA AULIA MAYAPADA</h1>
-        <p class="subtitle">Siswa Kelas XI RPL di SMK Darussalam Makassar.</p>
-
     </section>
 
-    <!-- Projects Section -->
-    <section class="projects">
-        <h2 class="section-title">TENTANG SAYA</h2>
-        <div class="projects-grid">
+    <!-- Tentang Saya -->
+    <div class="section-header" id="tentang">
+        <h2>TENTANG SAYA</h2>
+    </div>
 
-            <div class="project-card">
-                 <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8wQvAU-9zUIcC6s1gdLTKSdtoVCp_furKe4AEsUZCqw&s=10">
-                <h3><b>MASUK ORGANISASI SISWA INTRA SEKOLAH (OSIS)</b></h3>
-                <p>Di SMK Darussalam Makassar saya memilih untuk memasuki organisasi.</p>
+    <section class="about">
+        <div class="cards-container">
+            <div class="card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8wQvAU-9zUIcC6s1gdLTKSdtoVCp_furKe4AEsUZCqw&s=10" alt="Organisasi">
+                <h3>Organisasi OSIS</h3>
+                <p>Saya aktif di Organisasi Siswa Intra Sekolah untuk mengembangkan kemampuan kepemimpinan dan berkontribusi bagi sekolah.</p>
             </div>
 
-            <div class="project-card">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzj0hvkSvlz8-T3eLtLNTWQxpzkp4tOYWc8523bodOjg&s">
-                <h3><b>SEKOLAH SAYA</b></h3>
-                <p>Saya bersekolah di SMK Darussalam Makassar.</p>
+            <div class="card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzj0hvkSvlz8-T3eLtLNTWQxpzkp4tOYWc8523bodOjg&s" alt="Sekolah">
+                <h3>Sekolah Saya</h3>
+                <p>Saya menempuh pendidikan di SMK Darussalam Makassar, jurusan Rekayasa Perangkat Lunak.</p>
             </div>
 
-            <div class="project-card">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMD3KU15iTBWAgwAlRG0gfX3d8SY1cZ0CGIA2qhQIzkw&s=10">
-                <h3><b>HOBI SAYA BERMAIN BADMINTON</b></h3>
-                <p>Ketika memiliki waktu luang saya akan mengisinya dengan bermain badminton.</p>
+            <div class="card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMD3KU15iTBWAgwAlRG0gfX3d8SY1cZ0CGIA2qhQIzkw&s=10" alt="Badminton">
+                <h3>Hobi: Badminton</h3>
+                <p>Bermain badminton menjadi cara saya menjaga kesehatan dan melepas penat di waktu luang.</p>
             </div>
 
-            <div class="project-card">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBC7PRrpq54HX3tw1bOiqUAnhETjO80oUrzT5u5Ufz8A&s=10">
-                <h3><b>MINUMAN KESUKAAN</b></h3>
-                <p>Saya sangat menyukai Matcha.</p>
+            <div class="card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBC7PRrpq54HX3tw1bOiqUAnhETjO80oUrzT5u5Ufz8A&s=10" alt="Matcha">
+                <h3>Minuman Favorit</h3>
+                <p>Saya sangat menyukai matcha — rasanya yang menenangkan selalu menjadi pilihan terbaik.</p>
             </div>
 
-            <div class="project-card">
-                <img src="https://i.pinimg.com/736x/3d/4f/12/3d4f1261a9b018cbfbe3ab01abbc662a.jpg">
-                <h3><b>TEMPAT KESUKAAN</b></h3>
-                <p>Saya sangat menyukai pergi ke pantai untuk merefreshingkan otak.</p>
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/3d/4f/12/3d4f1261a9b018cbfbe3ab01abbc662a.jpg" alt="Pantai">
+                <h3>Tempat Favorit</h3>
+                <p>Pantai adalah tempat favorit saya untuk bersantai, menikmati angin laut dan pemandangan yang menenangkan.</p>
             </div>
-
         </div>
     </section>
 
     <!-- Footer -->
-    <footer>
-        <h2>Hubungi Saya</h2>
+    <footer id="kontak">
+        <h3>HUBUNGI SAYA</h3>
         <div class="social-links">
-            <a href="https://github.com/ufaaaulia">GitHub</a>
-            <a href="https://www.instagram.com/upaaaaa0_0?igsi=MXJ3ZjQweTRjNDU3Nw==" class="btn instagram">Instagram</a>
+            <a href="https://github.com/ufaaaulia" target="_blank">GitHub</a>
+            <a href="https://www.instagram.com/upaaaaa0_0?igsi=MXJ3ZjQweTRjNDU3Nw==" target="_blank">Instagram</a>
         </div>
-        <p>&copy; 2026 Ufaaa - XI RPL</p>
+        <p>&copy; 2026 Naufal Aulia Mayapada — XI RPL</p>
     </footer>
 </body>
 </html>
